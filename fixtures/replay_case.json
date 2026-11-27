@@ -1,0 +1,39 @@
+{
+  "case": "replay",
+  "log": [
+    {"id": "e1", "kind": "ticket", "ticket": "T1", "window": [10, 20],
+     "register": {"alice": "P1", "bob": "P2"}, "parents": []},
+    {"id": "e2", "kind": "qualify", "person": "P1", "versions": [1, 3],
+     "covers": [8, 14], "parents": ["e1"]},
+    {"id": "e3", "kind": "qualify", "person": "P1", "versions": [1, 3],
+     "covers": [15, 25], "parents": ["e2"]},
+    {"id": "e4", "kind": "qualify", "person": "P2", "versions": [2, 4],
+     "covers": [10, 20], "parents": ["e1"]},
+    {"id": "e5", "kind": "sign", "ticket": "T1", "local": "alice",
+     "version": 2, "time": 12, "copy": "c1", "parents": ["e2"]},
+    {"id": "e6", "kind": "retract", "ticket": "T1", "local": "alice",
+     "copy": "c1", "parents": ["e5"]},
+    {"id": "e7", "kind": "sign", "ticket": "T1", "local": "alice",
+     "version": 2, "time": 12, "copy": "c2", "parents": ["e6"]},
+    {"id": "e8", "kind": "sign", "ticket": "T1", "local": "alice",
+     "version": 2, "time": 16, "copy": "c1", "parents": ["e2"]},
+    {"id": "e9", "kind": "sign", "ticket": "T1", "local": "alice",
+     "version": 2, "time": 16, "copy": "c2", "parents": ["e3"]},
+    {"id": "e10", "kind": "sign", "ticket": "T1", "local": "bob",
+     "version": 2, "time": 22, "copy": "c1", "parents": ["e4"]},
+    {"id": "e11", "kind": "sign", "ticket": "T1", "local": "bob",
+     "version": 2, "time": 15, "copy": "c1", "parents": ["e1"]}
+  ],
+  "queries": [
+    {"id": "q1", "ticket": "T1", "local": "alice", "version": 2, "time": 12, "at": "e5"},
+    {"id": "q2", "ticket": "T1", "local": "alice", "version": 2, "time": 12, "at": "e6"},
+    {"id": "q3", "ticket": "T1", "local": "alice", "version": 2, "time": 12, "at": "e7"},
+    {"id": "q4", "ticket": "T1", "local": "alice", "version": 2, "time": 16, "at": "e8"},
+    {"id": "q5", "ticket": "T1", "local": "alice", "version": 2, "time": 16, "at": "e9"},
+    {"id": "q6", "ticket": "T1", "local": "bob", "version": 2, "time": 22, "at": "e10"},
+    {"id": "q7", "ticket": "T1", "local": "carol", "version": 1, "time": 12, "at": "e1"},
+    {"id": "q8", "ticket": "T1", "local": "alice", "version": 2, "time": 12, "at": "e1"},
+    {"id": "q9", "ticket": "T1", "local": "bob", "version": 2, "time": 15, "at": "e11"},
+    {"id": "q10", "ticket": "T9", "local": "alice", "version": 2, "time": 12, "at": "e1"}
+  ]
+}
